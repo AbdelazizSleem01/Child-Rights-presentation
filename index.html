@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Child Rights Presentation</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* ── Theme Variables ── */
+        :root {
+            --orange-50:  #fff7ed;
+            --orange-100: #ffedd5;
+            --orange-200: #fed7aa;
+            --orange-300: #fdba74;
+            --orange-400: #fb923c;
+            --orange-500: #f97316;
+            --orange-600: #ea580c;
+            --orange-700: #c2410c;
+            --orange-800: #9a3412;
+            --orange-900: #7c2d12;
+            --amber-400:  #fbbf24;
+            --amber-500:  #f59e0b;
+        }
+
+        /* Dark mode */
+        body.dark {
+            --bg-primary:   #1a0e00;
+            --bg-secondary: #2a1800;
+            --bg-card:      rgba(42, 24, 0, 0.7);
+            --bg-card-solid:#2a1800;
+            --border:       rgba(251, 146, 60, 0.18);
+            --text-primary: #fff7ed;
+            --text-secondary:#fdba74;
+            --text-muted:   #c2845a;
+            --accent:       #fb923c;
+            --accent-glow:  rgba(249, 115, 22, 0.45);
+            --accent-soft:  rgba(249, 115, 22, 0.15);
+            --accent-medium:rgba(249, 115, 22, 0.30);
+            --badge-bg:     rgba(249, 115, 22, 0.18);
+            --badge-text:   #fdba74;
+            --scrollbar:    rgba(249, 115, 22, 0.5);
+            --nav-bg:       rgba(42, 24, 0, 0.85);
+            --nav-hover:    rgba(249, 115, 22, 0.2);
+            --overlay-from: rgba(124,45,18,0.45);
+            --overlay-mid:  rgba(42,24,0,0.45);
+            --overlay-to:   rgba(154,52,18,0.35);
+        }
+
+        /* Light mode */
+        body.light {
+            --bg-primary:   #fff7ed;
+            --bg-secondary: #ffedd5;
+            --bg-card:      rgba(255,255,255,0.85);
+            --bg-card-solid:#ffffff;
+            --border:       rgba(234, 88, 12, 0.20);
+            --text-primary: #431407;
+            --text-secondary:#9a3412;
+            --text-muted:   #c2410c;
+            --accent:       #ea580c;
+            --accent-glow:  rgba(234, 88, 12, 0.30);
+            --accent-soft:  rgba(234, 88, 12, 0.10);
+            --accent-medium:rgba(234, 88, 12, 0.20);
+            --badge-bg:     rgba(234, 88, 12, 0.12);
+            --badge-text:   #c2410c;
+            --scrollbar:    rgba(234, 88, 12, 0.45);
+            --nav-bg:       rgba(255,237,213,0.90);
+            --nav-hover:    rgba(234,88,12,0.12);
+            --overlay-from: rgba(253,186,116,0.35);
+            --overlay-mid:  rgba(255,237,213,0.35);
+            --overlay-to:   rgba(251,146,60,0.25);
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background 0.35s ease, color 0.35s ease;
+            overflow-x: hidden;
+        }
+
+        /* ── Gradient text ── */
+        .gradient-text {
+            background: linear-gradient(135deg, var(--orange-400) 0%, var(--amber-400) 60%, var(--orange-500) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        body.light .gradient-text {
+            background: linear-gradient(135deg, var(--orange-600) 0%, var(--amber-500) 60%, var(--orange-700) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ── Slides ── */
+        .slide {
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            padding-bottom: 6rem;
+        }
+        .slide.active  { opacity: 1; transform: translateX(0); }
+        .slide.prev    { opacity: 0; transform: translateX(-100%); }
+
+        /* ── Hero overlay ── */
+        .hero-overlay {
+            background: linear-gradient(135deg,
+                var(--overlay-from) 0%,
+                var(--overlay-mid)  50%,
+                var(--overlay-to)   100%);
+        }
+
+        /* ── Cards ── */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 32px var(--accent-glow);
+            border-color: var(--accent);
+        }
+
+        /* ── Accent card variants ── */
+        .card-accent {
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-medium);
+        }
+        .card-accent-strong {
+            background: linear-gradient(135deg, var(--accent-soft) 0%, rgba(251,191,36,0.10) 100%);
+            border: 1px solid var(--accent-medium);
+        }
+
+        /* ── Badge ── */
+        .badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            border: 1px solid var(--accent-medium);
+        }
+
+        /* ── Number circle ── */
+        .number-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1.5px solid var(--accent-medium);
+        }
+
+        /* ── Tag chips ── */
+        .tag {
+            background: var(--accent-soft);
+            color: var(--badge-text);
+            border: 1px solid var(--accent-medium);
+            padding: 0.35rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+        }
+
+        /* ── Stat box ── */
+        .stat-box {
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-medium);
+            border-radius: 0.75rem;
+            padding: 1rem 1.5rem;
+            text-align: center;
+        }
+
+        /* ── Progress bar ── */
+        .progress-bar {
+            transition: width 0.35s ease;
+            background: linear-gradient(90deg, var(--orange-500), var(--amber-400), var(--orange-400));
+        }
+
+        /* ── Glow pulse ── */
+        .pulse-glow {
+            animation: pulseGlow 2.5s infinite;
+        }
+        @keyframes pulseGlow {
+            0%,100% { box-shadow: 0 0 18px var(--accent-glow); }
+            50%      { box-shadow: 0 0 36px var(--accent-glow); }
+        }
+
+        /* ── Animations ── */
+        .fade-in-up { animation: fadeInUp 0.75s ease-out forwards; }
+        .fade-in-up-delay-1 { animation-delay: 0.15s; opacity: 0; }
+        .fade-in-up-delay-2 { animation-delay: 0.30s; opacity: 0; }
+        .fade-in-up-delay-3 { animation-delay: 0.50s; opacity: 0; }
+        .fade-in-up-delay-4 { animation-delay: 0.70s; opacity: 0; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(28px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── Navigation ── */
+        .nav-btn {
+            background: var(--nav-bg);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            border-radius: 9999px;
+            padding: 0.6rem;
+            transition: all 0.25s ease;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .nav-btn:hover { background: var(--nav-hover); border-color: var(--accent); transform: scale(1.1); }
+        .nav-btn:active { transform: scale(0.95); }
+        .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+        /* ── Slide indicators ── */
+        .slide-indicator {
+            width: 8px; height: 8px;
+            border-radius: 9999px;
+            background: var(--accent-medium);
+            transition: all 0.3s ease;
+        }
+        .slide-indicator.active {
+            background: var(--accent);
+            width: 22px;
+            box-shadow: 0 0 8px var(--accent-glow);
+        }
+
+        /* ── Scrollbar ── */
+        .slide::-webkit-scrollbar { width: 6px; }
+        .slide::-webkit-scrollbar-track { background: var(--accent-soft); border-radius: 4px; }
+        .slide::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 4px; }
+
+        /* ── Utility helpers ── */
+        .text-accent  { color: var(--accent); }
+        .text-amber   { color: var(--amber-400); }
+        .t-secondary  { color: var(--text-secondary); }
+        .t-muted      { color: var(--text-muted); }
+        .t-primary    { color: var(--text-primary); }
+
+        /* ── Top bar ── */
+        .topbar-pill {
+            background: var(--nav-bg);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        /* ── Theme toggle icon ── */
+        #moonIcon, #sunIcon { width: 1.35rem; height: 1.35rem; }
+
+        button { cursor: pointer; }
+
+        /* ── Mobile ── */
+        @media (max-width: 768px) {
+            .slide { padding-bottom: 5rem; }
+            .number-circle { width: 40px; height: 40px; font-size: 0.85rem; }
+        }
+        @media (max-width: 480px) {
+            .slide { padding-bottom: 4.5rem; }
+        }
+
+        #slides-container { overflow-x: hidden; }
+    </style>
+</head>
+<body class="dark min-h-screen overflow-hidden">
+
+    <div id="presentation" class="relative w-full h-screen">
+        <div id="slides-container" class="relative w-full h-full">
+
+            <!-- ══════════════════════════════════════
+                 Slide 1: Title
+            ══════════════════════════════════════ -->
+            <div class="slide active" data-slide="1">
+                <div class="min-h-screen flex flex-col items-center justify-center p-8 hero-overlay">
+                    <div class="text-center max-w-4xl mx-auto">
+                        <div class="fade-in-up mb-6 text-6xl">👶</div>
+                        <h1 class="fade-in-up fade-in-up-delay-1 text-5xl md:text-7xl font-bold mb-6 gradient-text">
+                            Child Rights
+                        </h1>
+                        <p class="fade-in-up fade-in-up-delay-2 text-xl md:text-2xl t-secondary mb-8">
+                            Building a Better Future for Every Child
+                        </p>
+                        <div class="fade-in-up fade-in-up-delay-3 flex flex-wrap justify-center gap-3">
+                            <span class="tag">🌍 Universal Rights</span>
+                            <span class="tag">🛡️ Protection</span>
+                            <span class="tag">📚 Education</span>
+                            <span class="tag">💚 Healthcare</span>
+                        </div>
+                        <div class="fade-in-up fade-in-up-delay-4 mt-12">
+                            <p class="t-muted animate-bounce text-sm">Press → or click Next to begin</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════
+                 Slide 2: Introduction
+            ══════════════════════════════════════ -->
+            <div class="slide" data-slide="2">
+                <div class="min-h-screen flex flex-col justify-center p-6 md:p-12">
+                    <div class="max-w-5xl mx-auto">
+                        <div class="fade-in-up">
+                            <span class="badge px-4 py-1 rounded-full text-sm font-medium">Introduction</span>
+                        </div>
+                        <h2 class="fade-in-up fade-in-up-delay-1 text-3xl md:text-5xl font-bold mt-6 mb-8 t-primary">
+                            Understanding Child Rights
+                        </h2>
+                        <div class="fade-in-up fade-in-up-delay-2 card rounded-2xl p-6 md:p-8 mb-5">
+                            <p class="text-lg leading-relaxed t-secondary">
+                                Child rights are <span class="text-accent font-semibold">fundamental human rights</span> that ensure the survival, development, protection, and participation of every child. These rights are essential for building a healthy and productive society, as children represent the future of any nation.
+                            </p>
+                        </div>
+                        <div class="fade-in-up fade-in-up-delay-3 card rounded-2xl p-6 md:p-8">
+                            <p class="text-lg leading-relaxed t-secondary">
+                                Despite global efforts to promote and protect these rights, many children still face challenges such as <span class="text-accent font-semibold">poverty</span>, lack of <span class="text-amber font-semibold">education</span>, and exposure to <span class="font-semibold" style="color:var(--orange-300)">abuse and neglect</span>. Therefore, understanding child rights and promoting them is a shared responsibility for individuals, communities, and professionals, especially in the healthcare field.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════
+                 Slide 3: Definition
+            ══════════════════════════════════════ -->
+            <div class="slide" data-slide="3">
+                <div class="min-h-screen flex flex-col justify-center p-6 md:p-12">
+                    <div class="max-w-5xl mx-auto">
+                        <div class="fade-in-up">
+                            <span class="badge px-4 py-1 rounded-full text-sm font-medium">Definition</span>
+                        </div>
+                        <h2 class="fade-in-up fade-in-up-delay-1 text-3xl md:text-5xl font-bold mt-6 mb-8 t-primary">
+                            What Are Child Rights?
+                        </h2>
+                        <div class="fade-in-up fade-in-up-delay-2 card-accent-strong rounded-2xl p-6 md:p-8 mb-8">
+                            <p class="text-xl md:text-2xl leading-relaxed text-center t-primary">
+                                Child rights are the basic human rights that belong to <span class="text-accent font-bold">every child</span> (any person under <span class="text-amber font-bold">18 years old</span>).
+                            </p>
+                        </div>
+                        <div class="fade-in-up fade-in-up-delay-3 grid md:grid-cols-2 gap-4">
+                            <div class="card rounded-xl p-6">
+                                <div class="text-4xl mb-3">🏠</div>
+                                <h3 class="font-semibold text-lg mb-2 t-primary">Right to Live & Grow</h3>
+                                <p class="t-secondary text-sm">Every child deserves to live in a safe environment</p>
+                            </div>
+                            <div class="card rounded-xl p-6">
+                                <div class="text-4xl mb-3">🛡️</div>
+                                <h3 class="font-semibold text-lg mb-2 t-primary">Right to Protection</h3>
+                                <p class="t-secondary text-sm">Children must be shielded from harm and abuse</p>
+                            </div>
+                            <div class="card rounded-xl p-6">
+                                <div class="text-4xl mb-3">📚</div>
+                                <h3 class="font-semibold text-lg mb-2 t-primary">Right to Education</h3>
+                                <p class="t-secondary text-sm">Access to learning and knowledge development</p>
+                            </div>
+                            <div class="card rounded-xl p-6">
+                                <div class="text-4xl mb-3">💊</div>
+                                <h3 class="font-semibold text-lg mb-2 t-primary">Right to Healthcare</h3>
+                                <p class="t-secondary text-sm">Proper medical care and nutrition</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════
+                 Slide 4: Importance of Child Rights
+            ══════════════════════════════════════ -->
+            <div class="slide" data-slide="4">
+                <div class="min-h-screen flex flex-col justify-center p-6 md:p-12">
+                    <div class="max-w-5xl mx-auto">
+                        <div class="fade-in-up">
+                            <span class="badge px-4 py-1 rounded-full text-sm font-medium">Importance</span>
+                        </div>
+                        <h2 class="fade-in-up fade-in-up-delay-1 text-3xl md:text-5xl font-bold mt-6 mb-8 t-primary">
+                            Why Are Child Rights Important?
+                        </h2>
+                        <div class="space-y-4">
+                            <div class="fade-in-up fade-in-up-delay-2 card rounded-xl p-4 flex items-start gap-4">
+                                <div class="number-circle">1</div>
+                                <div>
+                                    <h3 class="font-semibold text-lg t-primary">Protection from Harm</h3>
+                                    <p class="t-secondary text-sm">Child rights protect children from abuse, violence, neglect, exploitation, and child labor. They ensure children grow up in a safe and secure environment.</p>
+                                </div>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-2 card rounded-xl p-4 flex items-start gap-4">
+                                <div class="number-circle">2</div>
+                                <div>
+                                    <h3 class="font-semibold text-lg t-primary">Access to Education</h3>
+                                    <p class="t-secondary text-sm">Every child has the right to education, helping them gain knowledge, develop skills, and build a better future.</p>
+                                </div>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-3 card rounded-xl p-4 flex items-start gap-4">
+                                <div class="number-circle">3</div>
+                                <div>
+                                    <h3 class="font-semibold text-lg t-primary">Access to Healthcare</h3>
+                                    <p class="t-secondary text-sm">Children have the right to receive proper healthcare, vaccinations, and good nutrition for healthy growth.</p>
+                                </div>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-3 card rounded-xl p-4 flex items-start gap-4">
+                                <div class="number-circle">4</div>
+                                <div>
+                                    <h3 class="font-semibold text-lg t-primary">Healthy Development</h3>
+                                    <p class="t-secondary text-sm">When children's rights are respected, they grow in a supportive environment that helps them develop physically, emotionally, and psychologically.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════
+                 Slide 5: Importance Continued
+            ══════════════════════════════════════ -->
+            <div class="slide" data-slide="5">
+                <div class="min-h-screen flex flex-col justify-center p-6 md:p-12">
+                    <div class="max-w-5xl mx-auto">
+                        <div class="fade-in-up">
+                            <span class="badge px-4 py-1 rounded-full text-sm font-medium">Importance (Continued)</span>
+                        </div>
+                        <h2 class="fade-in-up fade-in-up-delay-1 text-3xl md:text-5xl font-bold mt-6 mb-8 t-primary">
+                            More Reasons Child Rights Matter
+                        </h2>
+                        <div class="space-y-4">
+                            <div class="fade-in-up fade-in-up-delay-2 card rounded-xl p-4 flex items-start gap-4">
+                                <div class="number-circle">5</div>
+                                <div>
+                                    <h3 class="font-semibold text-lg t-primary">Participation and Expression</h3>
+                                    <p class="t-secondary text-sm">Child rights allow children to express their opinions and participate in decisions that affect their lives, helping them feel valued and respected.</p>
+                                </div>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-2 card rounded-xl p-4 flex items-start gap-4">
+                                <div class="number-circle">6</div>
+                                <div>
+                                    <h3 class="font-semibold text-lg t-primary">Building a Better Society</h3>
+                                    <p class="t-secondary text-sm">Protecting child rights helps raise healthy, educated, and responsible individuals who can contribute positively to society in the future.</p>
+                                </div>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-3 card rounded-xl p-4 flex items-start gap-4">
+                                <div class="number-circle">7</div>
+                                <div>
+                                    <h3 class="font-semibold text-lg t-primary">Providing Equal Opportunities</h3>
+                                    <p class="t-secondary text-sm">Child rights ensure that all children are treated equally regardless of their gender, race, religion, or social background.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════
+                 Slide 6: UNCRC Introduction
+            ══════════════════════════════════════ -->
+            <div class="slide" data-slide="6">
+                <div class="min-h-screen flex flex-col justify-center p-6 md:p-12">
+                    <div class="max-w-5xl mx-auto">
+                        <div class="fade-in-up">
+                            <span class="badge px-4 py-1 rounded-full text-sm font-medium">International Framework</span>
+                        </div>
+                        <h2 class="fade-in-up fade-in-up-delay-1 text-3xl md:text-5xl font-bold mt-6 mb-8 t-primary">
+                            UN Convention on the Rights of the Child
+                        </h2>
+                        <div class="fade-in-up fade-in-up-delay-2 card-accent-strong rounded-2xl p-6 md:p-8 mb-6">
+                            <p class="text-lg md:text-xl leading-relaxed t-secondary">
+                                The <span class="text-accent font-bold">Convention on the Rights of the Child (CRC)</span> is the most widely ratified international human rights treaty in history.
+                            </p>
+                        </div>
+                        <div class="fade-in-up fade-in-up-delay-3 card rounded-2xl p-6 mb-8">
+                            <p class="text-lg leading-relaxed t-secondary">
+                                It represents a <span class="text-accent font-semibold">binding legal commitment</span> by states to recognize, protect, and fulfill the civil, political, economic, social, and cultural rights of every child, <span class="text-amber font-semibold">without exception</span>.
+                            </p>
+                        </div>
+                        <div class="fade-in-up fade-in-up-delay-4 flex flex-wrap gap-4 justify-center">
+                            <div class="stat-box">
+                                <div class="text-3xl font-bold text-accent">196</div>
+                                <div class="text-sm t-secondary">Countries Ratified</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="text-3xl font-bold text-amber">54</div>
+                                <div class="text-sm t-secondary">Articles</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="text-3xl font-bold text-accent">4</div>
+                                <div class="text-sm t-secondary">Core Principles</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════
+                 Slide 7: Key Facts
+            ══════════════════════════════════════ -->
+            <div class="slide" data-slide="7">
+                <div class="min-h-screen flex flex-col justify-center p-6 md:p-12">
+                    <div class="max-w-5xl mx-auto">
+                        <div class="fade-in-up">
+                            <span class="badge px-4 py-1 rounded-full text-sm font-medium">Historical Background</span>
+                        </div>
+                        <h2 class="fade-in-up fade-in-up-delay-1 text-3xl md:text-5xl font-bold mt-6 mb-8 t-primary">
+                            Key Facts & History
+                        </h2>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="fade-in-up fade-in-up-delay-2 card rounded-xl p-6">
+                                <div class="text-3xl mb-3">📜</div>
+                                <h3 class="font-semibold text-lg mb-2 t-primary">Adoption</h3>
+                                <p class="t-secondary text-sm">Adopted unanimously by the UN General Assembly on <span class="text-accent">November 20, 1989</span></p>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-2 card rounded-xl p-6">
+                                <div class="text-3xl mb-3">⚡</div>
+                                <h3 class="font-semibold text-lg mb-2 t-primary">Entry into Force</h3>
+                                <p class="t-secondary text-sm">Entered into force on <span class="text-accent">September 2, 1990</span> — faster than any other human rights treaty</p>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-3 card rounded-xl p-6">
+                                <div class="text-3xl mb-3">🌍</div>
+                                <h3 class="font-semibold text-lg mb-2 t-primary">Universal Acceptance</h3>
+                                <p class="t-secondary text-sm"><span class="text-accent">196 countries</span> are States Parties. Only the United States has not ratified it.</p>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-3 card rounded-xl p-6">
+                                <div class="text-3xl mb-3">👶</div>
+                                <h3 class="font-semibold text-lg mb-2 t-primary">Definition of a Child</h3>
+                                <p class="t-secondary text-sm">Every human being <span class="text-accent">below the age of eighteen years</span></p>
+                            </div>
+                        </div>
+                        <div class="fade-in-up fade-in-up-delay-4 mt-5 card-accent rounded-xl p-5">
+                            <div class="flex items-center gap-3">
+                                <span class="text-3xl">⚖️</span>
+                                <p class="t-secondary">The Convention is <span class="text-accent font-semibold">legally binding</span>. Countries that ratify it are obliged under international law to comply with its standards.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════
+                 Slide 8: Four Core Principles
+            ══════════════════════════════════════ -->
+            <div class="slide" data-slide="8">
+                <div class="min-h-screen flex flex-col justify-center p-6 md:p-12">
+                    <div class="max-w-5xl mx-auto">
+                        <div class="fade-in-up">
+                            <span class="badge px-4 py-1 rounded-full text-sm font-medium">Core Principles</span>
+                        </div>
+                        <h2 class="fade-in-up fade-in-up-delay-1 text-3xl md:text-5xl font-bold mt-6 mb-6 t-primary">
+                            The Four Core Guiding Principles
+                        </h2>
+                        <p class="fade-in-up fade-in-up-delay-2 t-secondary mb-6 text-lg">These four principles form the philosophical and legal lens through which all other rights must be interpreted:</p>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="fade-in-up fade-in-up-delay-2 card card-accent rounded-xl p-6">
+                                <div class="text-4xl mb-3">🤝</div>
+                                <h3 class="font-bold text-xl text-accent mb-2">Non-Discrimination</h3>
+                                <p class="t-secondary text-sm">Article 2: All rights apply to every child without exception</p>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-2 card card-accent rounded-xl p-6">
+                                <div class="text-4xl mb-3">💚</div>
+                                <h3 class="font-bold text-xl text-amber mb-2">Best Interests of the Child</h3>
+                                <p class="t-secondary text-sm">Article 3: The best interests of the child shall be a primary consideration</p>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-3 card card-accent rounded-xl p-6">
+                                <div class="text-4xl mb-3">🌱</div>
+                                <h3 class="font-bold text-xl text-accent mb-2">Right to Life & Development</h3>
+                                <p class="t-secondary text-sm">Article 6: Every child has the inherent right to life, survival, and development</p>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-3 card card-accent rounded-xl p-6">
+                                <div class="text-4xl mb-3">🗣️</div>
+                                <h3 class="font-bold text-xl text-amber mb-2">Respect for Views of the Child</h3>
+                                <p class="t-secondary text-sm">Article 12: Children have the right to express their views freely</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════
+                 Slide 9: Key Rights Overview
+            ══════════════════════════════════════ -->
+            <div class="slide" data-slide="9">
+                <div class="min-h-screen flex flex-col justify-center p-6 md:p-12">
+                    <div class="max-w-5xl mx-auto">
+                        <div class="fade-in-up">
+                            <span class="badge px-4 py-1 rounded-full text-sm font-medium">Key Rights</span>
+                        </div>
+                        <h2 class="fade-in-up fade-in-up-delay-1 text-3xl md:text-5xl font-bold mt-6 mb-6 t-primary">
+                            Detailed Breakdown of Key Rights
+                        </h2>
+                        <p class="fade-in-up fade-in-up-delay-2 t-secondary mb-6">The Convention contains 54 articles. Here are the most significant ones:</p>
+                        <div class="fade-in-up fade-in-up-delay-2 flex flex-wrap gap-3">
+                            <span class="tag">📄 Identity (Articles 7-8)</span>
+                            <span class="tag">👨‍👩‍👧 Preserving Family Links (Articles 9-10)</span>
+                            <span class="tag">🛡️ Protection from Violence (Article 19)</span>
+                            <span class="tag">🏠 Alternative Care (Articles 20-21)</span>
+                            <span class="tag">🏥 Health & Healthcare (Article 24)</span>
+                            <span class="tag">📚 Education (Articles 28-29)</span>
+                            <span class="tag">♿ Children with Disabilities (Article 23)</span>
+                            <span class="tag">⚠️ Protection from Exploitation (Articles 32-36)</span>
+                            <span class="tag">⚖️ Conflict with the Law (Articles 37 & 40)</span>
+                        </div>
+                        <div class="fade-in-up fade-in-up-delay-3 mt-8 card rounded-xl p-6">
+                            <h3 class="font-semibold text-lg mb-3 text-accent">📋 Oversight & Enforcement</h3>
+                            <ul class="t-secondary space-y-2">
+                                <li>• The UN Committee on the Rights of the Child</li>
+                                <li>• State Reporting Mechanism</li>
+                                <li>• Optional Protocols</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════
+                 Slide 10: Right to Survival and Life
+            ══════════════════════════════════════ -->
+            <div class="slide" data-slide="10">
+                <div class="min-h-screen flex flex-col justify-center p-6 md:p-12">
+                    <div class="max-w-5xl mx-auto">
+                        <div class="fade-in-up flex gap-2 flex-wrap">
+                            <span class="badge px-4 py-1 rounded-full text-sm font-medium">Fundamental Right</span>
+                            <span class="badge px-4 py-1 rounded-full text-sm font-medium">Article 6</span>
+                        </div>
+                        <h2 class="fade-in-up fade-in-up-delay-1 text-3xl md:text-5xl font-bold mt-6 mb-8 t-primary">
+                            Right to Survival and Life
+                        </h2>
+                        <div class="fade-in-up fade-in-up-delay-2 card-accent-strong rounded-2xl p-6 mb-6">
+                            <p class="text-lg leading-relaxed t-secondary">
+                                Every child has the right to live, survive, and develop in a safe environment. This right is the <span class="text-accent font-bold">basis of all other rights</span>.
+                            </p>
+                        </div>
+                        <div class="fade-in-up fade-in-up-delay-3 card rounded-xl p-6">
+                            <h3 class="font-semibold text-lg mb-3 text-accent">📌 Meaning of the Right</h3>
+                            <p class="t-secondary">This right means that every child should be protected from anything that may threaten life or health. It includes the right to be born safely, receive proper care, and grow up in conditions that support physical and mental development.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════
+                 Slide 11: Needs for Survival
+            ══════════════════════════════════════ -->
+            <div class="slide" data-slide="11">
+                <div class="min-h-screen flex flex-col justify-center p-6 md:p-12">
+                    <div class="max-w-5xl mx-auto">
+                        <div class="fade-in-up">
+                            <span class="badge px-4 py-1 rounded-full text-sm font-medium">Survival Needs</span>
+                        </div>
+                        <h2 class="fade-in-up fade-in-up-delay-1 text-3xl md:text-5xl font-bold mt-6 mb-6 t-primary">
+                            Main Needs for Survival
+                        </h2>
+                        <p class="fade-in-up fade-in-up-delay-2 t-secondary mb-6">To survive and live well, children need several basic things:</p>
+                        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div class="fade-in-up fade-in-up-delay-2 card rounded-xl p-4 text-center">
+                                <div class="text-4xl mb-2">💧</div>
+                                <p class="text-sm font-medium t-primary">Safe & Clean Water</p>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-2 card rounded-xl p-4 text-center">
+                                <div class="text-4xl mb-2">🍎</div>
+                                <p class="text-sm font-medium t-primary">Nutritious Food</p>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-3 card rounded-xl p-4 text-center">
+                                <div class="text-4xl mb-2">🏥</div>
+                                <p class="text-sm font-medium t-primary">Proper Healthcare</p>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-3 card rounded-xl p-4 text-center">
+                                <div class="text-4xl mb-2">💉</div>
+                                <p class="text-sm font-medium t-primary">Immunization</p>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-3 card rounded-xl p-4 text-center">
+                                <div class="text-4xl mb-2">🏠</div>
+                                <p class="text-sm font-medium t-primary">Safe Housing</p>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-3 card rounded-xl p-4 text-center">
+                                <div class="text-4xl mb-2">🛡️</div>
+                                <p class="text-sm font-medium t-primary">Protection from Abuse</p>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-4 card rounded-xl p-4 text-center">
+                                <div class="text-4xl mb-2">👨‍👩‍👧‍👦</div>
+                                <p class="text-sm font-medium t-primary">Caring Family</p>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-4 card rounded-xl p-4 text-center">
+                                <div class="text-4xl mb-2">❤️</div>
+                                <p class="text-sm font-medium t-primary">Love & Support</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════
+                 Slide 12: Healthcare & Roles
+            ══════════════════════════════════════ -->
+            <div class="slide" data-slide="12">
+                <div class="min-h-screen flex flex-col justify-center p-6 md:p-12">
+                    <div class="max-w-5xl mx-auto">
+                        <div class="fade-in-up">
+                            <span class="badge px-4 py-1 rounded-full text-sm font-medium">Healthcare</span>
+                        </div>
+                        <h2 class="fade-in-up fade-in-up-delay-1 text-3xl md:text-5xl font-bold mt-6 mb-8 t-primary">
+                            Importance of Healthcare
+                        </h2>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="fade-in-up fade-in-up-delay-2 space-y-4">
+                                <h3 class="font-semibold text-xl text-accent">🏥 Role of Healthcare</h3>
+                                <div class="card-accent-strong rounded-2xl p-6">
+                                    <ul class="t-secondary space-y-3">
+                                        <li>• Regular medical checkups</li>
+                                        <li>• Treatment when sick</li>
+                                        <li>• Protection from preventable diseases</li>
+                                        <li>• Maternal care during pregnancy</li>
+                                        <li>• Reduces child mortality</li>
+                                        <li>• Improves quality of life</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-3 space-y-4">
+                                <h3 class="font-semibold text-xl text-amber">🤝 Shared Responsibilities</h3>
+                                <div class="card rounded-2xl p-6">
+                                    <ul class="t-secondary space-y-3">
+                                        <li><span class="text-accent font-medium">Family:</span> Provide safe environment, listen to children</li>
+                                        <li><span class="text-accent font-medium">Government:</span> Provide hospitals, vaccines, laws</li>
+                                        <li><span class="text-accent font-medium">Schools:</span> Support and education</li>
+                                        <li><span class="text-accent font-medium">Communities:</span> Create safe environments</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fade-in-up fade-in-up-delay-4 mt-6 card-accent rounded-xl p-5">
+                            <h3 class="font-semibold text-lg text-accent mb-3">⚠️ Threats to Survival</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="tag">Poverty</span>
+                                <span class="tag">Malnutrition</span>
+                                <span class="tag">Poor Healthcare</span>
+                                <span class="tag">War</span>
+                                <span class="tag">Child Labor</span>
+                                <span class="tag">Pollution</span>
+                                <span class="tag">Domestic Violence</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════
+                 Slide 13: Right to Healthcare
+            ══════════════════════════════════════ -->
+            <div class="slide" data-slide="13">
+                <div class="min-h-screen flex flex-col justify-center p-6 md:p-12">
+                    <div class="max-w-5xl mx-auto">
+                        <div class="fade-in-up">
+                            <span class="badge px-4 py-1 rounded-full text-sm font-medium">Article 24</span>
+                        </div>
+                        <h2 class="fade-in-up fade-in-up-delay-1 text-3xl md:text-5xl font-bold mt-6 mb-8 t-primary">
+                            Right to Health Care for Children
+                        </h2>
+                        <div class="fade-in-up fade-in-up-delay-2 card-accent-strong rounded-2xl p-6 mb-6">
+                            <p class="text-lg t-secondary">
+                                Every child has the right to receive the <span class="text-accent font-bold">highest attainable standard of health services</span>, including prevention, treatment, rehabilitation, and health education.
+                            </p>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="fade-in-up fade-in-up-delay-3 card rounded-xl p-5">
+                                <h3 class="font-semibold text-lg text-accent mb-3">🔑 Key Elements</h3>
+                                <ul class="t-secondary space-y-2 text-sm">
+                                    <li>• Access to medical services</li>
+                                    <li>• Trained health professionals</li>
+                                    <li>• Adequate nutrition & clean water</li>
+                                    <li>• Safe environment & sanitation</li>
+                                    <li>• Health education</li>
+                                </ul>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-3 card rounded-xl p-5">
+                                <h3 class="font-semibold text-lg text-amber mb-3">📋 Types of Services</h3>
+                                <ul class="t-secondary space-y-2 text-sm">
+                                    <li>• Preventive care</li>
+                                    <li>• Curative care</li>
+                                    <li>• Rehabilitative care</li>
+                                    <li>• Mental health care</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════
+                 Slide 14: Healthcare Barriers & Nurses
+            ══════════════════════════════════════ -->
+            <div class="slide" data-slide="14">
+                <div class="min-h-screen flex flex-col justify-center p-6 md:p-12">
+                    <div class="max-w-5xl mx-auto">
+                        <div class="fade-in-up">
+                            <span class="badge px-4 py-1 rounded-full text-sm font-medium">Healthcare Challenges</span>
+                        </div>
+                        <h2 class="fade-in-up fade-in-up-delay-1 text-3xl md:text-5xl font-bold mt-6 mb-8 t-primary">
+                            Barriers & Nursing Role
+                        </h2>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="fade-in-up fade-in-up-delay-2 space-y-3">
+                                <h3 class="font-semibold text-xl text-accent">🚧 Barriers to Child Healthcare</h3>
+                                <div class="card rounded-xl p-4"><p class="t-secondary">• Poverty and low income</p></div>
+                                <div class="card rounded-xl p-4"><p class="t-secondary">• Lack of awareness</p></div>
+                                <div class="card rounded-xl p-4"><p class="t-secondary">• Limited access to health facilities</p></div>
+                                <div class="card rounded-xl p-4"><p class="t-secondary">• Cultural beliefs</p></div>
+                                <div class="card rounded-xl p-4"><p class="t-secondary">• Poor healthcare infrastructure</p></div>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-3 space-y-3">
+                                <h3 class="font-semibold text-xl text-amber">👩‍⚕️ Role of Nurses</h3>
+                                <div class="card-accent rounded-xl p-4"><p class="t-secondary">• Provide direct care to children</p></div>
+                                <div class="card-accent rounded-xl p-4"><p class="t-secondary">• Educate parents about hygiene and nutrition</p></div>
+                                <div class="card-accent rounded-xl p-4"><p class="t-secondary">• Monitor child growth and development</p></div>
+                                <div class="card-accent rounded-xl p-4"><p class="t-secondary">• Support vaccination programs</p></div>
+                                <div class="card-accent rounded-xl p-4"><p class="t-secondary">• Advocate for children's rights</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════
+                 Slide 15: Right to Education
+            ══════════════════════════════════════ -->
+            <div class="slide" data-slide="15">
+                <div class="min-h-screen flex flex-col justify-center p-6 md:p-12">
+                    <div class="max-w-5xl mx-auto">
+                        <div class="fade-in-up">
+                            <span class="badge px-4 py-1 rounded-full text-sm font-medium">Article 28-29</span>
+                        </div>
+                        <h2 class="fade-in-up fade-in-up-delay-1 text-3xl md:text-5xl font-bold mt-6 mb-8 t-primary">
+                            Right to Education
+                        </h2>
+                        <div class="fade-in-up fade-in-up-delay-2 card-accent-strong rounded-2xl p-6 mb-6">
+                            <p class="text-lg t-secondary">
+                                Every child has the right to receive <span class="text-accent font-bold">quality education</span> that helps them develop their abilities, gain knowledge, and build a better future — with equal access without discrimination.
+                            </p>
+                        </div>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="fade-in-up fade-in-up-delay-3 card rounded-xl p-5">
+                                <h3 class="font-semibold text-lg text-accent mb-3">🔑 Key Elements</h3>
+                                <ul class="t-secondary space-y-2 text-sm">
+                                    <li>• Access to schools</li>
+                                    <li>• Qualified teachers</li>
+                                    <li>• Free primary education</li>
+                                    <li>• Safe environment</li>
+                                    <li>• Equal opportunities</li>
+                                </ul>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-3 card rounded-xl p-5">
+                                <h3 class="font-semibold text-lg text-amber mb-3">✨ Importance</h3>
+                                <ul class="t-secondary space-y-2 text-sm">
+                                    <li>• Personal development</li>
+                                    <li>• Job opportunities</li>
+                                    <li>• Reduces poverty</li>
+                                    <li>• Promotes equality</li>
+                                    <li>• Increases awareness</li>
+                                </ul>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-3 card rounded-xl p-5">
+                                <h3 class="font-semibold text-lg text-accent mb-3">📚 Types</h3>
+                                <ul class="t-secondary space-y-2 text-sm">
+                                    <li>• Primary education</li>
+                                    <li>• Secondary education</li>
+                                    <li>• Higher education</li>
+                                    <li>• Vocational education</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════
+                 Slide 16: Protection from Abuse
+            ══════════════════════════════════════ -->
+            <div class="slide" data-slide="16">
+                <div class="min-h-screen flex flex-col justify-center p-6 md:p-12">
+                    <div class="max-w-5xl mx-auto">
+                        <div class="fade-in-up">
+                            <span class="badge px-4 py-1 rounded-full text-sm font-medium">Article 19</span>
+                        </div>
+                        <h2 class="fade-in-up fade-in-up-delay-1 text-3xl md:text-5xl font-bold mt-6 mb-8 t-primary">
+                            Protection from Abuse & Neglect
+                        </h2>
+                        <div class="fade-in-up fade-in-up-delay-2 card-accent-strong rounded-2xl p-6 mb-6">
+                            <p class="text-lg t-secondary">
+                                Children must be shielded from any behavior that causes <span class="text-accent font-bold">physical injury, emotional harm, sexual abuse, exploitation</span>, or failure to provide basic care.
+                            </p>
+                        </div>
+                        <div class="fade-in-up fade-in-up-delay-3 grid md:grid-cols-2 gap-4">
+                            <div class="card rounded-xl p-5">
+                                <h3 class="font-semibold text-lg text-accent mb-3">💢 Forms of Abuse</h3>
+                                <ul class="t-secondary space-y-1 text-sm">
+                                    <li><span class="font-medium t-primary">Physical:</span> hitting, burning, shaking</li>
+                                    <li><span class="font-medium t-primary">Emotional:</span> humiliation, threats, rejection</li>
+                                    <li><span class="font-medium t-primary">Sexual:</span> abuse, exploitation</li>
+                                    <li><span class="font-medium t-primary">Neglect:</span> failing basic care needs</li>
+                                </ul>
+                            </div>
+                            <div class="card rounded-xl p-5">
+                                <h3 class="font-semibold text-lg text-amber mb-3">⚠️ Impact of Abuse</h3>
+                                <ul class="t-secondary space-y-1 text-sm">
+                                    <li>• Anxiety & depression</li>
+                                    <li>• Poor school performance</li>
+                                    <li>• Self-harm & substance use</li>
+                                    <li>• Chronic illness</li>
+                                    <li>• Difficulty trusting others</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════
+                 Slide 17: Prevention & Responsibilities
+            ══════════════════════════════════════ -->
+            <div class="slide" data-slide="17">
+                <div class="min-h-screen flex flex-col justify-center p-6 md:p-12">
+                    <div class="max-w-5xl mx-auto">
+                        <div class="fade-in-up">
+                            <span class="badge px-4 py-1 rounded-full text-sm font-medium">Prevention</span>
+                        </div>
+                        <h2 class="fade-in-up fade-in-up-delay-1 text-3xl md:text-5xl font-bold mt-6 mb-8 t-primary">
+                            Prevention & Responsibilities
+                        </h2>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="fade-in-up fade-in-up-delay-2 space-y-3">
+                                <h3 class="font-semibold text-xl text-accent">🛡️ Prevention Approaches</h3>
+                                <div class="card rounded-xl p-4"><p class="t-secondary">• Parent education programs</p></div>
+                                <div class="card rounded-xl p-4"><p class="t-secondary">• Early support for families</p></div>
+                                <div class="card rounded-xl p-4"><p class="t-secondary">• Child-friendly reporting systems</p></div>
+                                <div class="card rounded-xl p-4"><p class="t-secondary">• Trained teachers & health workers</p></div>
+                                <div class="card rounded-xl p-4"><p class="t-secondary">• Clear laws & recovery support</p></div>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-3 space-y-3">
+                                <h3 class="font-semibold text-xl text-amber">🤝 Shared Responsibilities</h3>
+                                <div class="card-accent rounded-xl p-4"><p class="t-secondary"><span class="font-medium text-accent">Parents:</span> Provide safe environment, listen to children</p></div>
+                                <div class="card-accent rounded-xl p-4"><p class="t-secondary"><span class="font-medium text-accent">Schools:</span> Watch for warning signs, report abuse</p></div>
+                                <div class="card-accent rounded-xl p-4"><p class="t-secondary"><span class="font-medium text-accent">Governments:</span> Create laws, support services, train professionals</p></div>
+                                <div class="card-accent rounded-xl p-4"><p class="t-secondary"><span class="font-medium text-accent">Communities:</span> Refuse to normalize violence, support families</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════
+                 Slide 18: Protection from Exploitation
+            ══════════════════════════════════════ -->
+            <div class="slide" data-slide="18">
+                <div class="min-h-screen flex flex-col justify-center p-6 md:p-12">
+                    <div class="max-w-5xl mx-auto">
+                        <div class="fade-in-up">
+                            <span class="badge px-4 py-1 rounded-full text-sm font-medium">Articles 32-36</span>
+                        </div>
+                        <h2 class="fade-in-up fade-in-up-delay-1 text-3xl md:text-5xl font-bold mt-6 mb-8 t-primary">
+                            Protection from Exploitation
+                        </h2>
+                        <div class="fade-in-up fade-in-up-delay-2 card-accent-strong rounded-2xl p-6 mb-6">
+                            <p class="text-lg t-secondary">
+                                Every child should live in a safe environment, <span class="text-accent font-bold">free from exploitation</span> — using a child unfairly or harmfully for the benefit of others.
+                            </p>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="fade-in-up fade-in-up-delay-3 card rounded-xl p-5">
+                                <div class="text-3xl mb-3">💰</div>
+                                <h3 class="font-semibold text-lg text-accent mb-2">Economic Exploitation</h3>
+                                <ul class="t-secondary space-y-1 text-sm">
+                                    <li>• Harsh or dangerous work conditions</li>
+                                    <li>• Preventing school attendance</li>
+                                    <li>• Low wages for long hours</li>
+                                </ul>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-3 card rounded-xl p-5">
+                                <div class="text-3xl mb-3">⚠️</div>
+                                <h3 class="font-semibold text-lg text-amber mb-2">Sexual Exploitation</h3>
+                                <ul class="t-secondary space-y-1 text-sm">
+                                    <li>• Sexual abuse or harassment</li>
+                                    <li>• Prostitution or pornography</li>
+                                    <li>• Trafficking for sexual purposes</li>
+                                </ul>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-4 card rounded-xl p-5">
+                                <div class="text-3xl mb-3">🚨</div>
+                                <h3 class="font-semibold text-lg text-accent mb-2">Trafficking & Abduction</h3>
+                                <ul class="t-secondary space-y-1 text-sm">
+                                    <li>• Selling or illegally moving children</li>
+                                    <li>• Forced labor or slavery</li>
+                                </ul>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-4 card rounded-xl p-5">
+                                <div class="text-3xl mb-3">⚔️</div>
+                                <h3 class="font-semibold text-lg text-amber mb-2">Exploitation in Conflicts</h3>
+                                <ul class="t-secondary space-y-1 text-sm">
+                                    <li>• Using children as soldiers</li>
+                                    <li>• War activities participation</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════
+                 Slide 19: Legal Protection
+            ══════════════════════════════════════ -->
+            <div class="slide" data-slide="19">
+                <div class="min-h-screen flex flex-col justify-center p-6 md:p-12">
+                    <div class="max-w-5xl mx-auto">
+                        <div class="fade-in-up">
+                            <span class="badge px-4 py-1 rounded-full text-sm font-medium">Legal Framework</span>
+                        </div>
+                        <h2 class="fade-in-up fade-in-up-delay-1 text-3xl md:text-5xl font-bold mt-6 mb-8 t-primary">
+                            Legal Protection Instruments
+                        </h2>
+                        <div class="space-y-4">
+                            <div class="fade-in-up fade-in-up-delay-2 card-accent-strong rounded-xl p-5">
+                                <h3 class="font-semibold text-xl text-accent mb-3">📜 Convention on the Rights of the Child (CRC)</h3>
+                                <div class="grid md:grid-cols-2 gap-2 text-sm t-secondary">
+                                    <p>• <span class="text-amber">Article 32:</span> Protection from economic exploitation</p>
+                                    <p>• <span class="text-amber">Article 34:</span> Protection from sexual exploitation</p>
+                                    <p>• <span class="text-amber">Article 35:</span> Protection from trafficking and abduction</p>
+                                    <p>• <span class="text-amber">Article 36:</span> Protection from all other forms of exploitation</p>
+                                </div>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-3 card rounded-xl p-5">
+                                <h3 class="font-semibold text-xl text-accent mb-3">🏢 International Labour Organization (ILO)</h3>
+                                <p class="t-secondary">Conventions C138 & C182 prohibit child labor and hazardous work</p>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-4 card rounded-xl p-5">
+                                <h3 class="font-semibold text-xl text-amber mb-3">🌐 Palermo Protocol</h3>
+                                <p class="t-secondary">Prevents trafficking of children across borders</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════
+                 Slide 20: Right to Identity & Family
+            ══════════════════════════════════════ -->
+            <div class="slide" data-slide="20">
+                <div class="min-h-screen flex flex-col justify-center p-6 md:p-12">
+                    <div class="max-w-5xl mx-auto">
+                        <div class="fade-in-up">
+                            <span class="badge px-4 py-1 rounded-full text-sm font-medium">Articles 7-10</span>
+                        </div>
+                        <h2 class="fade-in-up fade-in-up-delay-1 text-3xl md:text-5xl font-bold mt-6 mb-8 t-primary">
+                            Right to Identity & Family Care
+                        </h2>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="fade-in-up fade-in-up-delay-2 space-y-4">
+                                <h3 class="font-semibold text-xl text-accent">🆔 The Right to Identity</h3>
+                                <div class="card-accent rounded-xl p-4">
+                                    <p class="t-primary font-medium">Birth Registration</p>
+                                    <p class="t-secondary text-sm">Register immediately after birth to establish legal existence</p>
+                                </div>
+                                <div class="card-accent rounded-xl p-4">
+                                    <p class="t-primary font-medium">Name & Nationality</p>
+                                    <p class="t-secondary text-sm">Right to a name and to acquire a nationality from birth</p>
+                                </div>
+                                <div class="card-accent rounded-xl p-4">
+                                    <p class="t-primary font-medium">Preservation of Identity</p>
+                                    <p class="t-secondary text-sm">Protect and re-establish basic aspects of identity</p>
+                                </div>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-3 space-y-4">
+                                <h3 class="font-semibold text-xl text-amber">👨‍👩‍👧 The Right to Family Care</h3>
+                                <div class="card rounded-xl p-4">
+                                    <p class="t-primary font-medium">Parental Care</p>
+                                    <p class="t-secondary text-sm">Right to know and be cared for by parents</p>
+                                </div>
+                                <div class="card rounded-xl p-4">
+                                    <p class="t-primary font-medium">Non-Separation</p>
+                                    <p class="t-secondary text-sm">Not separated from parents against their will, unless necessary</p>
+                                </div>
+                                <div class="card rounded-xl p-4">
+                                    <p class="t-primary font-medium">Alternative Care</p>
+                                    <p class="t-secondary text-sm">Special protection when deprived of family environment</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════
+                 Slide 21: Participation & Expression
+            ══════════════════════════════════════ -->
+            <div class="slide" data-slide="21">
+                <div class="min-h-screen flex flex-col justify-center p-6 md:p-12">
+                    <div class="max-w-5xl mx-auto">
+                        <div class="fade-in-up">
+                            <span class="badge px-4 py-1 rounded-full text-sm font-medium">Article 12</span>
+                        </div>
+                        <h2 class="fade-in-up fade-in-up-delay-1 text-3xl md:text-5xl font-bold mt-6 mb-8 t-primary">
+                            Right to Participation & Expression
+                        </h2>
+                        <div class="fade-in-up fade-in-up-delay-2 card-accent-strong rounded-2xl p-6 mb-6">
+                            <p class="text-lg t-secondary">
+                                Children are <span class="text-accent font-bold">not passive members</span> of society; they have thoughts, opinions, and feelings that deserve to be heard and respected.
+                            </p>
+                        </div>
+                        <div class="fade-in-up fade-in-up-delay-3 space-y-4">
+                            <h3 class="font-semibold text-xl text-amber">💡 Why This Right is Important</h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="card rounded-xl p-4"><p class="t-secondary">✓ Builds self-confidence and self-worth</p></div>
+                                <div class="card rounded-xl p-4"><p class="t-secondary">✓ Enhances communication skills</p></div>
+                                <div class="card rounded-xl p-4"><p class="t-secondary">✓ Promotes critical thinking</p></div>
+                                <div class="card rounded-xl p-4"><p class="t-secondary">✓ Strengthens child-adult relationships</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════
+                 Slide 22: Examples & Impact
+            ══════════════════════════════════════ -->
+            <div class="slide" data-slide="22">
+                <div class="min-h-screen flex flex-col justify-center p-6 md:p-12">
+                    <div class="max-w-5xl mx-auto">
+                        <div class="fade-in-up">
+                            <span class="badge px-4 py-1 rounded-full text-sm font-medium">Practical Application</span>
+                        </div>
+                        <h2 class="fade-in-up fade-in-up-delay-1 text-3xl md:text-5xl font-bold mt-6 mb-8 t-primary">
+                            Examples & Impact
+                        </h2>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="fade-in-up fade-in-up-delay-2 space-y-4">
+                                <h3 class="font-semibold text-xl text-accent">🌍 Real Examples</h3>
+                                <div class="card rounded-xl p-4">
+                                    <p class="t-primary font-medium">🏠 In Family</p>
+                                    <p class="t-secondary text-sm">Sharing opinions about family decisions and rules</p>
+                                </div>
+                                <div class="card rounded-xl p-4">
+                                    <p class="t-primary font-medium">🏫 In School</p>
+                                    <p class="t-secondary text-sm">Participating in discussions, group work, school councils</p>
+                                </div>
+                                <div class="card rounded-xl p-4">
+                                    <p class="t-primary font-medium">🏥 In Healthcare</p>
+                                    <p class="t-secondary text-sm">Expressing concerns about health, involvement in care decisions</p>
+                                </div>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-3 space-y-4">
+                                <h3 class="font-semibold text-xl text-amber">📊 Impact on Life</h3>
+                                <div class="card-accent rounded-xl p-4">
+                                    <p class="t-secondary"><span class="text-accent font-medium">Emotionally:</span> Feel valued, respected, understood</p>
+                                </div>
+                                <div class="card-accent rounded-xl p-4">
+                                    <p class="t-secondary"><span class="text-accent font-medium">Socially:</span> Better interaction, relationship building</p>
+                                </div>
+                                <div class="card-accent rounded-xl p-4">
+                                    <p class="t-secondary"><span class="text-accent font-medium">Academically:</span> More engaged, better performance</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════
+                 Slide 23: Roles in Protection
+            ══════════════════════════════════════ -->
+            <div class="slide" data-slide="23">
+                <div class="min-h-screen flex flex-col justify-center p-6 md:p-12">
+                    <div class="max-w-5xl mx-auto">
+                        <div class="fade-in-up">
+                            <span class="badge px-4 py-1 rounded-full text-sm font-medium">Collective Responsibility</span>
+                        </div>
+                        <h2 class="fade-in-up fade-in-up-delay-1 text-3xl md:text-5xl font-bold mt-6 mb-8 t-primary">
+                            Roles in Protecting Child Rights
+                        </h2>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="fade-in-up fade-in-up-delay-2 card card-accent rounded-xl p-5">
+                                <div class="text-3xl mb-3">👨‍👩‍👧‍👦</div>
+                                <h3 class="font-semibold text-lg text-accent mb-3">Role of Family</h3>
+                                <ul class="t-secondary space-y-1 text-sm">
+                                    <li>• Provide love, shelter, nutrition, healthcare</li>
+                                    <li>• Protect from abuse, neglect, exploitation</li>
+                                    <li>• Register birth, ensure education access</li>
+                                    <li>• Listen to opinions, respect participation</li>
+                                </ul>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-2 card card-accent rounded-xl p-5">
+                                <div class="text-3xl mb-3">🏫</div>
+                                <h3 class="font-semibold text-lg text-amber mb-3">Role of School</h3>
+                                <ul class="t-secondary space-y-1 text-sm">
+                                    <li>• Create safe, non-violent environment</li>
+                                    <li>• Provide free, quality education</li>
+                                    <li>• Identify and report signs of abuse</li>
+                                    <li>• Teach rights and responsibilities</li>
+                                </ul>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-3 card card-accent rounded-xl p-5">
+                                <div class="text-3xl mb-3">🌍</div>
+                                <h3 class="font-semibold text-lg text-accent mb-3">Role of Society</h3>
+                                <ul class="t-secondary space-y-1 text-sm">
+                                    <li>• Identify and report child abuse/labor</li>
+                                    <li>• Media raise awareness, avoid harmful content</li>
+                                    <li>• Community organizations provide support</li>
+                                    <li>• Challenge harmful practices</li>
+                                </ul>
+                            </div>
+                            <div class="fade-in-up fade-in-up-delay-3 card card-accent rounded-xl p-5">
+                                <div class="text-3xl mb-3">👩‍⚕️</div>
+                                <h3 class="font-semibold text-lg text-amber mb-3">Role of Nurses</h3>
+                                <ul class="t-secondary space-y-1 text-sm">
+                                    <li>• Detect signs of abuse/neglect</li>
+                                    <li>• Provide medical and psychological aid</li>
+                                    <li>• Report suspected abuse (mandated reporter)</li>
+                                    <li>• Advocate for child's best interests</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════
+                 Slide 24: Thank You
+            ══════════════════════════════════════ -->
+            <div class="slide" data-slide="24">
+                <div class="min-h-screen flex flex-col items-center justify-center p-8 hero-overlay">
+                    <div class="text-center max-w-4xl mx-auto">
+                        <div class="fade-in-up text-6xl mb-8">👶🌍💚</div>
+                        <h2 class="fade-in-up fade-in-up-delay-1 text-5xl md:text-7xl font-bold mb-6 gradient-text">
+                            Thank You
+                        </h2>
+                        <p class="fade-in-up fade-in-up-delay-2 text-xl md:text-2xl t-secondary mb-8">
+                            Together, we can build a better future for every child
+                        </p>
+                        <div class="fade-in-up fade-in-up-delay-3 flex flex-wrap justify-center gap-4">
+                            <div class="stat-box pulse-glow">
+                                <p class="text-3xl font-bold text-accent">196</p>
+                                <p class="text-sm t-secondary">Countries Committed</p>
+                            </div>
+                            <div class="stat-box pulse-glow">
+                                <p class="text-3xl font-bold text-amber">54</p>
+                                <p class="text-sm t-secondary">Articles of Rights</p>
+                            </div>
+                            <div class="stat-box pulse-glow">
+                                <p class="text-3xl font-bold text-accent">4</p>
+                                <p class="text-sm t-secondary">Core Principles</p>
+                            </div>
+                        </div>
+                        <div class="fade-in-up fade-in-up-delay-4 mt-12">
+                            <p class="t-secondary italic">"Children are the living messages we send to a time we will not see."</p>
+                            <p class="t-muted mt-2">— Neil Postman</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ══ Progress Bar ══ -->
+        <div class="fixed top-0 left-0 w-full z-50" style="height:3px; background:var(--accent-soft);">
+            <div id="progressBar" class="progress-bar h-full" style="width:0%"></div>
+        </div>
+
+        <!-- ══ Top-left: Theme Toggle ══ -->
+        <button id="themeToggle"
+            class="topbar-pill fixed top-3 left-3 md:top-4 md:left-4 z-50 rounded-full p-2.5 hover:scale-110 transition-transform touch-manipulation"
+            title="Toggle Dark/Light Mode">
+            <!-- Moon (show in light mode to switch to dark) -->
+            <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" class="hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+            <!-- Sun (show in dark mode to switch to light) -->
+            <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+        </button>
+
+        <!-- ══ Top-right: Slide Counter ══ -->
+        <div class="topbar-pill fixed top-3 right-3 md:top-4 md:right-4 z-50 rounded-full px-3 py-1.5">
+            <span id="slideCounter" class="text-xs md:text-sm font-medium" style="color:var(--text-primary)">1 / 24</span>
+        </div>
+
+        <!-- ══ Bottom Nav ══ -->
+        <div class="fixed bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-3 z-50">
+            <button id="prevBtn" class="nav-btn" title="Previous (← Arrow)">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 md:h-6 md:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                </svg>
+            </button>
+
+            <div id="slideIndicators" class="hidden md:flex items-center gap-1.5 topbar-pill rounded-full px-4 py-2"></div>
+
+            <button id="nextBtn" class="nav-btn" title="Next (→ Arrow)">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 md:h-6 md:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- ══ Keyboard hint ══ -->
+        <div class="fixed bottom-5 right-4 text-xs hidden md:block z-40" style="color:var(--text-muted)">
+            Use ← → arrow keys to navigate
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 24;
+
+        const slides       = document.querySelectorAll('.slide');
+        const prevBtn      = document.getElementById('prevBtn');
+        const nextBtn      = document.getElementById('nextBtn');
+        const progressBar  = document.getElementById('progressBar');
+        const slideCounter = document.getElementById('slideCounter');
+        const slideIndicators = document.getElementById('slideIndicators');
+        const themeToggle  = document.getElementById('themeToggle');
+        const moonIcon     = document.getElementById('moonIcon');
+        const sunIcon      = document.getElementById('sunIcon');
+        const body         = document.body;
+
+        // Build slide indicators
+        function initIndicators() {
+            for (let i = 1; i <= totalSlides; i++) {
+                const dot = document.createElement('button');
+                dot.className = 'slide-indicator';
+                dot.setAttribute('data-slide', i);
+                dot.addEventListener('click', () => goToSlide(i));
+                slideIndicators.appendChild(dot);
+            }
+        }
+
+        function updateUI() {
+            progressBar.style.width = `${(currentSlide / totalSlides) * 100}%`;
+            slideCounter.textContent = `${currentSlide} / ${totalSlides}`;
+            prevBtn.disabled = currentSlide === 1;
+            nextBtn.disabled = currentSlide === totalSlides;
+
+            document.querySelectorAll('.slide-indicator').forEach((dot, i) => {
+                dot.classList.toggle('active', i + 1 === currentSlide);
+            });
+        }
+
+        function updateSlides() {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active', 'prev');
+                const n = i + 1;
+                if (n === currentSlide) slide.classList.add('active');
+                else if (n < currentSlide) slide.classList.add('prev');
+            });
+        }
+
+        function goToSlide(n) {
+            if (n < 1 || n > totalSlides) return;
+            currentSlide = n;
+            updateSlides();
+            updateUI();
+        }
+
+        function nextSlide() { goToSlide(currentSlide + 1); }
+        function prevSlide() { goToSlide(currentSlide - 1); }
+
+        // Theme
+        function toggleTheme() {
+            const isDark = body.classList.contains('dark');
+            body.classList.toggle('dark', !isDark);
+            body.classList.toggle('light', isDark);
+            moonIcon.classList.toggle('hidden', isDark);
+            sunIcon.classList.toggle('hidden', !isDark);
+        }
+
+        // Events
+        prevBtn.addEventListener('click', prevSlide);
+        nextBtn.addEventListener('click', nextSlide);
+        themeToggle.addEventListener('click', toggleTheme);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+            else if (e.key === 'ArrowLeft')               { e.preventDefault(); prevSlide(); }
+            else if (e.key === 'Home')                    { e.preventDefault(); goToSlide(1); }
+            else if (e.key === 'End')                     { e.preventDefault(); goToSlide(totalSlides); }
+        });
+
+        // Touch swipe
+        let touchStartX = 0;
+        document.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; });
+        document.addEventListener('touchend', (e) => {
+            const diff = touchStartX - e.changedTouches[0].screenX;
+            if (Math.abs(diff) > 50) diff > 0 ? nextSlide() : prevSlide();
+        });
+
+        // Init
+        initIndicators();
+        updateUI();
+    </script>
+</body>
+</html>
